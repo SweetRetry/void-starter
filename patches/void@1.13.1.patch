@@ -1,0 +1,41 @@
+diff --git a/dist/index.d.mts b/dist/index.d.mts
+index 393b87dcff2b296edf90c131edfcc2d4fa4de793..ace6ddbf1ab772a199f8eca71e73c739ecf16db3 100644
+--- a/dist/index.d.mts
++++ b/dist/index.d.mts
+@@ -63,5 +63,7 @@ export declare function resolveWorkersAiBindingName(resolvedAi: unknown, configu
+ export declare function voidPlugin(options?: {
+   persistTo?: string;
+   auxiliaryWorkers?: Array<AuxiliaryWorkerConfig>;
++  /** Passed to @cloudflare/vite-plugin. `false` keeps every binding local, so no remote session opens. */
++  remoteBindings?: boolean;
+ }): Array<Plugin>;
+ export { type AuthUser, type BasicAuthOptions, type CloudBindings, type CloudContext, type CloudContextVariables, type CloudEnv, type Deferred, type DeferredState, type HandlerInput, type HeadConfig, type HeadDescriptor, type InferProps, type QueueBatch, type QueueMap, type QueueMessage, type QueueRetryOptions, type RenderAssetTags, type TypedHandler, type TypedQueueHandler, type ValidatorSlots, VoidAssetRewriteError, basicAuth, defer, defineHandler, defineHead, defineMiddleware, defineQueue, defineRender, defineScheduled };
+\ No newline at end of file
+diff --git a/dist/index.mjs b/dist/index.mjs
+index 8a20598c7f8444f203a9a001bf8f841e29637183..62caedd74d8e68fdf0f63163bf16d9883082d3f2 100644
+--- a/dist/index.mjs
++++ b/dist/index.mjs
+@@ -1082,6 +1082,7 @@ function cloudflare(options) {
+ 			viteEnvironment: options.viteEnvironment,
+ 			auxiliaryWorkers: nativeAuxiliaryWorkers(options.auxiliaryWorkers, root, () => localQueueBindings),
+ 			types: { generate: false },
++			remoteBindings: options.remoteBindings,
+ 			config() {
+ 				return pluginNative;
+ 			}
+@@ -5912,6 +5913,7 @@ function voidPlugin(options) {
+ 				persistState: { path: localD1.persistRoot },
+ 				auxiliaryWorkers: options?.auxiliaryWorkers,
+ 				viteEnvironment,
++				remoteBindings: options?.remoteBindings,
+ 				config: mergeBindings,
+ 				localQueueProducers: () => ({
+ 					queues: application.queues,
+@@ -6095,6 +6097,7 @@ function voidPlugin(options) {
+ 			persistState: { path: localD1.persistRoot },
+ 			auxiliaryWorkers: options?.auxiliaryWorkers,
+ 			viteEnvironment: { name: DEFAULT_WORKER_ENVIRONMENT_NAME },
++			remoteBindings: options?.remoteBindings,
+ 			config: mergeBindings,
+ 			finalizeAssets(clientDir, environment) {
+ 				if (!environment) return;

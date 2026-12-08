@@ -11,3 +11,5 @@ allowBuilds:
   lefthook: true
   sharp: false
   workerd: true
+patchedDependencies:
+  void@1.13.1: patches/void@1.13.1.patch

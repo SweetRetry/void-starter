@@ -37,8 +37,8 @@
     "playwright": "^1.65.1",
     "turbo": "^2.11.13",
     "typescript": "^7.0.2",
-    "vite": "npm:@voidzero-dev/vite-plus-core@^8.3.8000",
-    "vite-plus": "^1.7.0"
+    "vite": "npm:@voidzero-dev/vite-plus-core@^8.4.0",
+    "vite-plus": "^1.9.0"
   },
   "engines": {
     "node": "^24.22.0 || >=26.12.0"
