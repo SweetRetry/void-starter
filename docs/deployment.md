@@ -24,6 +24,8 @@ On this starter's first deploy, the Worker went live with its `workers.dev` rout
 CLOUDFLARE_WORKERS_SUBDOMAIN=<your-subdomain> pnpm run deploy
 ```
 
+Void reads that variable only when `workers_dev` is `true`. With it `false`, readiness goes through the version's preview URL, and a version without one goes live unchecked.
+
 `void.config.ts` ships with `workers_dev: false`, so the public `workers.dev` route stays closed and nobody can spend the account's Workers AI allowance through it. Set it to `true` to open the app. `preview_urls: true` stays on either way: `void deploy` checks each new version's `/__void/ready` through its preview URL before it shifts traffic, and each version's preview URL (`<version>-<worker>.<subdomain>.workers.dev`) stays reachable.
 
 `void deploy` writes `apps/web/void.lock.json` with your account id and the resources it created. The starter repo ignores it so no fork inherits someone else's account. In your own app, delete the `apps/web/void.lock.json` line from `.gitignore` and commit the file, so later deploys and teammates reuse the same database and bucket.

@@ -86,7 +86,7 @@ await ai.stream(model, { messages, max_tokens: 2048 }, { gateway: { id: "void-st
 
 ### 部署与实测耗时
 
-项目部署通过 `pnpm run deploy` 执行（`pnpm deploy` 为 pnpm 内置命令）。`apps/web/void.config.ts` 已配置 `workers_dev: true`。
+项目部署通过 `pnpm run deploy` 执行（`pnpm deploy` 为 pnpm 内置命令）。`apps/web/void.config.ts` 设置 `preview_urls: true` 用于就绪检查，并设置 `workers_dev: false` 关闭公开 URL。
 
 开发环境下经由 AI Gateway 的实测耗时：
 

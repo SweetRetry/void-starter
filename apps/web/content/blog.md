@@ -86,7 +86,7 @@ Workers AI models return different SSE formats: Llama sends `{"response": "..."}
 
 ### Deploy and latency
 
-Deployment runs through `pnpm run deploy` (`pnpm deploy` is reserved by pnpm). `apps/web/void.config.ts` sets `workers_dev: true` for preview readiness checks.
+Deployment runs through `pnpm run deploy` (`pnpm deploy` is reserved by pnpm). `apps/web/void.config.ts` sets `preview_urls: true` for readiness checks and `workers_dev: false` to keep the public URL closed.
 
 Measured response times in dev through AI Gateway:
 

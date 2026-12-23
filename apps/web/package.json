@@ -34,8 +34,8 @@
     "@workspace/typescript-config": "workspace:*",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.0.2",
-    "vite": "npm:@voidzero-dev/vite-plus-core@^8.4.0",
-    "vite-plus": "^1.9.0",
-    "void": "1.13.1"
+    "vite": "npm:@voidzero-dev/vite-plus-core@^8.4.4001",
+    "vite-plus": "^1.11.1",
+    "void": "1.19.1"
   }
 }

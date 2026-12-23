@@ -1,6 +1,6 @@
-import { waitUntil } from "cloudflare:workers"
 import { ai } from "void/ai"
 import { and, asc, db, desc, eq, gt } from "void/db"
+import { waitUntil } from "void/handler"
 import { UsageLimit } from "void/limits"
 import { logger } from "void/log"
 import { storage } from "void/storage"

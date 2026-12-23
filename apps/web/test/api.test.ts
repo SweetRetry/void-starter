@@ -36,7 +36,7 @@ vi.mock("@tanstack/react-start/server", () => ({
   getCookie: () => platform.state.visitor,
   setCookie: () => {},
 }))
-vi.mock("cloudflare:workers", () => ({ waitUntil: () => {} }))
+vi.mock("void/handler", () => ({ waitUntil: () => {} }))
 vi.mock("void/db", () => {
   const helper = () => ({})
   return { db: platform.query, and: helper, asc: helper, desc: helper, eq: helper, gt: helper }

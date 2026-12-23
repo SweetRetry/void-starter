@@ -43,7 +43,7 @@ Hooks come from `lefthook.yml` and install with `pnpm install`. Pre-commit forma
 
 `pnpm audit` is not part of `pnpm verify`; run it when bumping. Advisories that arrive through a transitive tree are fixed with `overrides` in `pnpm-workspace.yaml`, not by editing a dependency of a dependency. Two stay open on purpose.
 
-- `minimatch` 10.2.6 comes from `shadcn` through `ts-morph` 26, whose `@ts-morph/common` asks for `^10`. The fix is `11.0.1`, a major an override cannot safely cross, so it waits for `shadcn` to move to a `ts-morph` that uses it.
+- `minimatch` 10.2.6 comes from `shadcn` through `ts-morph` 26, whose `@ts-morph/common` asks for `^10`. The fix is `11.0.8`, a major an override cannot safely cross, so it waits for `shadcn` to move to a `ts-morph` that uses it.
 - `esbuild` 0.18.20 is pinned by `drizzle-kit`'s deprecated `@esbuild-kit` loader, and an override cannot cross that major. It is reachable only from `void`'s CLI.
 
 Both are dev-only and never reach the Worker. `minimumReleaseAge` keeps pnpm's one-day cooldown; an override that needs a release younger than that is added to `minimumReleaseAgeExclude` with the same version.

@@ -6,7 +6,7 @@
       "dependsOn": ["^build"],
       "env": ["VITE_*"],
       "inputs": ["$TURBO_DEFAULT$", ".env*"],
-      "outputs": ["dist/**"]
+      "outputs": ["dist/**", ".cloudflare/output/**"]
     },
     "typecheck": {
       "dependsOn": ["^typecheck"]
