@@ -78,6 +78,7 @@ export const Conversation = ({ children, className, ...props }: ConversationProp
   const viewport = useRef<HTMLDivElement>(null)
   // A ref, not state: the follow is read on frames the renderer never sees.
   const following = useRef(true)
+  const lastTop = useRef(0)
   const [atEnd, setAtEnd] = useState(true)
   // Reduced motion turns a glide into a jump: the position is the information, and a
   // smooth scroll across half a thread is not worth the wait it costs.
@@ -106,7 +107,11 @@ export const Conversation = ({ children, className, ...props }: ConversationProp
       return
     }
 
-    const next = distanceFromEnd(node) <= SLACK
+    // A pin's scroll event can land after more text has, so distance alone cannot tell a
+    // reader leaving from a tail that grew. Only a move up is the reader's.
+    const movedUp = node.scrollTop < lastTop.current
+    lastTop.current = node.scrollTop
+    const next = distanceFromEnd(node) <= SLACK || (following.current && !movedUp)
     // The ref is what the pin reads; the state only exists for the button. Writing it
     // through a function keeps a scroll frame from re-rendering an unchanged thread.
     following.current = next
