@@ -2,7 +2,7 @@
   ".agents/skills/sweet-mode": {
     "repo": "https://github.com/SweetRetry/retry-kit",
     "path": "skills/web-design/sweet-mode",
-    "commit": "085e95b629e2523536b947cb37ae7b103867e1ad",
-    "hash": "ee7bd13a1fbaf25bc1ccccd2cd0e71a32519f0a8dcdef83c548eece52f22cd9f"
+    "commit": "f76207fc17796461a617b6db3c2da7a9814b48f0",
+    "hash": "72b25f86c3337dddef906f7968305d24a528b45a6fadaa5be94a6a5422963d1e"
   }
 }
