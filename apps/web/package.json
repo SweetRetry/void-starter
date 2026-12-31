@@ -15,27 +15,27 @@
     "predev": "void db migrate"
   },
   "dependencies": {
-    "@tanstack/react-router": "^1.170.46",
-    "@tanstack/react-start": "^1.169.7",
+    "@tanstack/react-router": "^1.172.1",
+    "@tanstack/react-start": "^1.170.3",
     "@workspace/ui": "workspace:*",
-    "lucide-react": "^1.78.0",
-    "motion": "^14.14.0",
+    "lucide-react": "^1.96.0",
+    "motion": "^15.0.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "sonner": "^2.0.8",
-    "streamdown": "^2.8.0",
+    "streamdown": "^2.8.4",
     "zod": "^4.6.7"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",
-    "@types/react": "^19.3.0",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
-    "@vitejs/plugin-react": "^6.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
     "@workspace/typescript-config": "workspace:*",
     "tailwindcss": "^4.3.5",
-    "typescript": "^7.0.2",
-    "vite": "npm:@voidzero-dev/vite-plus-core@^8.4.4001",
-    "vite-plus": "^1.11.1",
-    "void": "1.19.1"
+    "typescript": "^7.1.2",
+    "vite": "npm:@voidzero-dev/vite-plus-core@^8.4.5000",
+    "vite-plus": "^1.12.0",
+    "void": "1.22.0"
   }
 }
