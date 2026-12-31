@@ -10,7 +10,9 @@
     "types": ["vite/client", "void/env"],
     "paths": {
       "@/*": ["./src/*"],
-      "@workspace/ui/*": ["../../packages/ui/src/*"]
+      "void/db": ["./.void/db.d.ts"],
+      "@schema": ["./db/schema.ts"],
+      "@schema/*": ["./db/schema/*"]
     }
   },
   "include": ["src", "db", "*.ts"]
